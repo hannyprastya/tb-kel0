@@ -6,7 +6,7 @@
 # OTEL_PHP_AUTOLOAD_ENABLED=true (diisi otel.yml).
 
 # ---- tahap 1: dependensi PHP produksi (tanpa paket dev)
-FROM composer:2.11.2@sha256:50ea4d33fdcde1adb0f045547295faa1548b33872e5f789dae5b02ce2fb5de93 AS vendor
+FROM composer:2.11.3@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365 AS vendor
 WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --prefer-dist \
