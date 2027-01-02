@@ -37,7 +37,7 @@ COPY --from=vendor /app/vendor/laravel/framework/src/Illuminate/Pagination/resou
 RUN npm run build
 
 # ---- tahap 3: dasar runtime, dipakai tahap uji dan tahap produksi
-FROM php:8.4-apache@sha256:3550aedd1c7bdfe26283c7b1550ef76509e6c2b1284aef814e6f2e325b7c9688 AS dasar
+FROM php:8.5-apache@sha256:482f5e761acf3dae9115046094165205ec33f6492de9d0f1fc714a634f2b2d5e AS dasar
 # konfigurasi PHP produksi: error tidak tampil ke pengguna, dicatat ke log
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 # pdo_pgsql (PostgreSQL), pcntl (worker berhenti dengan rapi), opcache;
