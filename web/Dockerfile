@@ -6,7 +6,7 @@
 # Base image dikunci digest (P12 B.4); tag hanya label untuk manusia.
 
 # ---- tahap 1: dependensi PHP produksi (tanpa paket dev)
-FROM composer:2.11.2@sha256:50ea4d33fdcde1adb0f045547295faa1548b33872e5f789dae5b02ce2fb5de93 AS vendor
+FROM composer:2.11.4@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e AS vendor
 WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --prefer-dist \
@@ -15,7 +15,7 @@ COPY . .
 RUN composer dump-autoload --no-dev --optimize --no-interaction
 
 # ---- tahap 1b: dependensi PHP + paket dev (PHPUnit, Larastan), untuk tahap uji
-FROM composer:2.11.2@sha256:50ea4d33fdcde1adb0f045547295faa1548b33872e5f789dae5b02ce2fb5de93 AS vendor-dev
+FROM composer:2.11.4@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e AS vendor-dev
 WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-interaction --prefer-dist \
